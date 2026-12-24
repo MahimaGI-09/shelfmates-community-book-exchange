@@ -375,17 +375,26 @@
   }
 }
 
-/* Shoreline: the water thins out into the deck colour, like a beach, so the pool has no hard edge */
-@utility shore-fade {
+/* Shoreline: the pool stays blue to its bottom edge, then that blue thins out into the page colour below it */
+@utility pool-edge {
   background-image: linear-gradient(
     to bottom,
     transparent 0%,
-    color-mix(in oklab, var(--background) 6%, transparent) 14%,
-    color-mix(in oklab, var(--background) 18%, transparent) 30%,
-    color-mix(in oklab, var(--background) 38%, transparent) 46%,
-    color-mix(in oklab, var(--background) 62%, transparent) 62%,
-    color-mix(in oklab, var(--background) 82%, transparent) 76%,
-    color-mix(in oklab, var(--background) 95%, transparent) 90%,
+    color-mix(in oklab, var(--pool) 45%, transparent) 50%,
+    var(--pool) 100%
+  );
+}
+
+@utility shore-fade {
+  background-image: linear-gradient(
+    to bottom,
+    var(--pool) 0%,
+    color-mix(in oklab, var(--pool) 88%, var(--background)) 12%,
+    color-mix(in oklab, var(--pool) 68%, var(--background)) 28%,
+    color-mix(in oklab, var(--pool) 45%, var(--background)) 45%,
+    color-mix(in oklab, var(--pool) 25%, var(--background)) 62%,
+    color-mix(in oklab, var(--pool) 10%, var(--background)) 80%,
+    color-mix(in oklab, var(--pool) 3%, var(--background)) 92%,
     var(--background) 100%
   );
 }

@@ -116,11 +116,14 @@ function Index() {
           >
             Hi, we're Shelfmates.
           </h1>
-          <div aria-hidden className="shore-fade pointer-events-none absolute inset-x-0 bottom-0 h-[42%]" />
+          <div aria-hidden className="pool-edge pointer-events-none absolute inset-x-0 bottom-0 h-[14%]" />
         </section>
 
+        {/* The blue of the pool thinning out into the page */}
+        <div aria-hidden className="shore-fade -mt-px h-[45svh] min-h-56" />
+
         {/* What it is */}
-        <section className="mx-auto max-w-5xl px-6 pt-24 sm:px-10 sm:pt-36">
+        <section className="mx-auto max-w-5xl px-6 pt-6 sm:px-10 sm:pt-10">
           <Reveal>
             <p className="font-display text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               A community for book readers, where you lend your books to others and borrow theirs —
