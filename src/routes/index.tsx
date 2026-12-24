@@ -116,7 +116,7 @@ function Index() {
           >
             Hi, we're Shelfmates.
           </h1>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 shadow-[inset_0_-14px_24px_-10px_oklch(0_0_0/0.3)]" />
+          <div aria-hidden className="shore-fade pointer-events-none absolute inset-x-0 bottom-0 h-[42%]" />
         </section>
 
         {/* What it is */}

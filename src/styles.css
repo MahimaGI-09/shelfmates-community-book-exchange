@@ -374,3 +374,18 @@
     transition: none;
   }
 }
+
+/* Shoreline: the water thins out into the deck colour, like a beach, so the pool has no hard edge */
+@utility shore-fade {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--background) 6%, transparent) 14%,
+    color-mix(in oklab, var(--background) 18%, transparent) 30%,
+    color-mix(in oklab, var(--background) 38%, transparent) 46%,
+    color-mix(in oklab, var(--background) 62%, transparent) 62%,
+    color-mix(in oklab, var(--background) 82%, transparent) 76%,
+    color-mix(in oklab, var(--background) 95%, transparent) 90%,
+    var(--background) 100%
+  );
+}
