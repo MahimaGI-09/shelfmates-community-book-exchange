@@ -44,11 +44,11 @@ const IDEAS = [
   },
 ] as const;
 
-function Logo() {
+function Logo({ onWater = false }: { onWater?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className={cn("flex items-center gap-2.5", onWater && "text-on-pool")}>
       <svg viewBox="0 0 40 32" aria-hidden className="h-7 w-auto">
-        <rect x="1" y="2" width="8" height="28" rx="2.5" className="fill-foreground" />
+        <rect x="1" y="2" width="8" height="28" rx="2.5" className="fill-current" />
         <rect x="12" y="9" width="8" height="21" rx="2.5" className="fill-coral" />
         <rect
           x="24"
@@ -56,7 +56,7 @@ function Logo() {
           width="8"
           height="25"
           rx="2.5"
-          className="fill-accent"
+          className={onWater ? "fill-current opacity-70" : "fill-accent"}
           transform="rotate(12 28 17.5)"
         />
       </svg>
@@ -94,39 +94,33 @@ function Index() {
     <div className="min-h-screen overflow-x-clip">
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8">
         <a href="#top" aria-label="Shelfmates, back to top" className="rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-          <Logo />
+          <Logo onWater />
         </a>
         <ThemeToggle night={night} onChange={changeTheme} />
       </header>
 
       <main id="top">
         {/* The pool */}
-        <section className="relative px-3 pt-20 sm:px-[4.5vw] sm:pt-[5.5rem]">
-          <div className="relative">
-            <div className="relative h-[68svh] min-h-[420px] overflow-hidden rounded-[1.75rem] bg-pool shadow-[0_0_0_10px_var(--rim),-14px_22px_40px_var(--neu-dark),10px_-10px_30px_var(--neu-light)] sm:h-[min(82svh,54vw)] sm:rounded-[2.25rem] sm:shadow-[0_0_0_14px_var(--rim),-14px_22px_40px_var(--neu-dark),10px_-10px_30px_var(--neu-light)]">
-              <PoolCanvas
-                lines={["Hi, we're Shelfmates."]}
-                stacked={["Hi, we're", "Shelfmates."]}
-                night={night}
-                onReady={() => setPoolReady(true)}
-              />
-              <h1
-                className={cn(
-                  "px-6 text-center text-5xl font-bold text-primary-foreground",
-                  poolReady
-                    ? "sr-only"
-                    : "absolute inset-0 grid place-items-center",
-                )}
-              >
-                Hi, we're Shelfmates.
-              </h1>
-              <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_10px_30px_oklch(0_0_0/0.28)]" />
-            </div>
-          </div>
+        <section className="relative h-svh min-h-[420px] overflow-hidden bg-pool">
+          <PoolCanvas
+            lines={["Hi, we're Shelfmates."]}
+            stacked={["Hi, we're", "Shelfmates."]}
+            night={night}
+            onReady={() => setPoolReady(true)}
+          />
+          <h1
+            className={cn(
+              "px-6 text-center text-5xl font-bold text-on-pool",
+              poolReady ? "sr-only" : "absolute inset-0 grid place-items-center",
+            )}
+          >
+            Hi, we're Shelfmates.
+          </h1>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 shadow-[inset_0_-14px_24px_-10px_oklch(0_0_0/0.3)]" />
         </section>
 
         {/* What it is */}
-        <section className="mx-auto max-w-5xl px-6 pt-20 sm:px-10 sm:pt-28">
+        <section className="mx-auto max-w-5xl px-6 pt-24 sm:px-10 sm:pt-36">
           <Reveal>
             <p className="font-display text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               A community for book readers, where you lend your books to others and borrow theirs —

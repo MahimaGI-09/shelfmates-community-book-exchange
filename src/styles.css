@@ -75,6 +75,7 @@
   --color-coral: var(--coral);
   --color-coral-foreground: var(--coral-foreground);
   --color-pool: var(--pool);
+  --color-on-pool: var(--on-pool);
   --color-rim: var(--rim);
   --color-surface: var(--surface);
   --font-display: "Funnel Display", system-ui, -apple-system, sans-serif;
@@ -107,6 +108,7 @@
   --coral-foreground: oklch(0.172 0.004 228);
   --pool: oklch(0.62 0.17 245);
   --rim: oklch(0.985 0.003 91);
+  --on-pool: oklch(0.985 0.002 91);
   --surface: oklch(0.964 0.004 91);
   --neu-dark: oklch(0.64 0.02 85 / 38%);
   --neu-light: oklch(1 0 0 / 96%);
