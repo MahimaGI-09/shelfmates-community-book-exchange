@@ -137,8 +137,8 @@ function Index() {
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              We're building it now, and before we do, we'd love to know what you think. Eight short
-              questions, about two minutes.
+              We're building it now, and before we do, we'd love to know what you think. Six short
+              questions, under two minutes.
             </p>
           </Reveal>
           <Reveal delay={200}>

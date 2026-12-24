@@ -18,57 +18,78 @@ export type Database = {
         Row: {
           agreed_to_terms: boolean
           area: string | null
-          books_per_month: string
-          city: string
+          books_last_3_months: string | null
+          books_per_month: string | null
+          city: string | null
           concerns: string | null
           created_at: string
+          deposit_ok: number | null
           email: string | null
+          fee_two_weeks: number | null
           flagged_as_bot: boolean
           genres: string[]
           id: string
           latitude: number | null
           longitude: number | null
-          name: string
-          wants_community: string
-          would_borrow: string
-          would_lend: string
+          name: string | null
+          phone: string | null
+          sources: string[]
+          wanted_titles: string | null
+          wants_community: string | null
+          would_borrow: string | null
+          would_lend: string | null
+          would_pick_up: string | null
         }
         ComputedFields: never
         Insert: {
           agreed_to_terms?: boolean
           area?: string | null
-          books_per_month: string
-          city: string
+          books_last_3_months?: string | null
+          books_per_month?: string | null
+          city?: string | null
           concerns?: string | null
           created_at?: string
+          deposit_ok?: number | null
           email?: string | null
+          fee_two_weeks?: number | null
           flagged_as_bot?: boolean
           genres?: string[]
           id?: string
           latitude?: number | null
           longitude?: number | null
-          name: string
-          wants_community: string
-          would_borrow: string
-          would_lend: string
+          name?: string | null
+          phone?: string | null
+          sources?: string[]
+          wanted_titles?: string | null
+          wants_community?: string | null
+          would_borrow?: string | null
+          would_lend?: string | null
+          would_pick_up?: string | null
         }
         Update: {
           agreed_to_terms?: boolean
           area?: string | null
-          books_per_month?: string
-          city?: string
+          books_last_3_months?: string | null
+          books_per_month?: string | null
+          city?: string | null
           concerns?: string | null
           created_at?: string
+          deposit_ok?: number | null
           email?: string | null
+          fee_two_weeks?: number | null
           flagged_as_bot?: boolean
           genres?: string[]
           id?: string
           latitude?: number | null
           longitude?: number | null
-          name?: string
-          wants_community?: string
-          would_borrow?: string
-          would_lend?: string
+          name?: string | null
+          phone?: string | null
+          sources?: string[]
+          wanted_titles?: string | null
+          wants_community?: string | null
+          would_borrow?: string | null
+          would_lend?: string | null
+          would_pick_up?: string | null
         }
         Relationships: []
       }

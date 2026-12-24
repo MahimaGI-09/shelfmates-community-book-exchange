@@ -1,53 +1,57 @@
 import { describe, expect, it } from "vitest";
 
-import { roughCoordinate, surveyErrors, surveySchema } from "@/lib/survey";
+import { parseRupees, surveyErrors, surveySchema } from "@/lib/survey";
 
 const complete = {
-  name: "Asha",
-  email: "",
-  city: "Pune",
-  area: "",
-  latitude: null,
-  longitude: null,
-  wouldLend: "yes",
-  wouldBorrow: "maybe",
-  wantsCommunity: "yes",
-  booksPerMonth: "1_2",
-  genres: ["Fiction"],
-  concerns: "",
+  booksLast3Months: "3_5",
+  sources: ["Library"],
+  genres: [],
+  wantedTitles: "",
+  feeTwoWeeks: 50,
+  depositOk: 200,
+  wouldPickUp: "yes",
+  phone: "",
   agreed: true,
   trap: "",
 };
 
 describe("survey rules", () => {
-  it("accepts a complete answer without an email", () => {
+  it("accepts a complete answer without a phone number, genres or titles", () => {
     expect(surveySchema.safeParse(complete).success).toBe(true);
   });
 
-  it("needs the lending, borrowing and community questions answered", () => {
+  it("needs the books read, where they come from and the pickup question answered", () => {
     const errors = surveyErrors({
       ...complete,
-      wouldLend: "",
-      wouldBorrow: "",
-      wantsCommunity: "",
+      booksLast3Months: "",
+      sources: [],
+      wouldPickUp: "",
     });
-    expect(Object.keys(errors).sort()).toEqual(["wantsCommunity", "wouldBorrow", "wouldLend"]);
+    expect(Object.keys(errors).sort()).toEqual(["booksLast3Months", "sources", "wouldPickUp"]);
   });
 
-  it("needs a name and a city, so lenders can be found nearby", () => {
-    const errors = surveyErrors({ ...complete, name: "  ", city: "" });
-    expect(Object.keys(errors).sort()).toEqual(["city", "name"]);
+  it("needs both the 2-week fee and the deposit", () => {
+    const errors = surveyErrors({ ...complete, feeTwoWeeks: null, depositOk: null });
+    expect(Object.keys(errors).sort()).toEqual(["depositOk", "feeTwoWeeks"]);
+  });
+
+  it("accepts a fee of 0 but not a negative amount", () => {
+    expect(surveyErrors({ ...complete, feeTwoWeeks: 0 })).toEqual({});
+    expect(surveyErrors({ ...complete, feeTwoWeeks: -10 })).toHaveProperty("feeTwoWeeks");
+  });
+
+  it("refuses a phone number that is filled in but not valid", () => {
+    expect(surveyErrors({ ...complete, phone: "12ab" })).toHaveProperty("phone");
+    expect(surveyErrors({ ...complete, phone: "+91 98765 43210" })).toEqual({});
   });
 
   it("refuses answers when the terms box is not ticked", () => {
     expect(surveyErrors({ ...complete, agreed: false })).toHaveProperty("agreed");
   });
 
-  it("refuses an email that is filled in but not valid", () => {
-    expect(surveyErrors({ ...complete, email: "asha@" })).toHaveProperty("email");
-  });
-
-  it("keeps a location to roughly a kilometre", () => {
-    expect(roughCoordinate(18.520431)).toBe(18.52);
+  it("reads typed amounts as whole rupees", () => {
+    expect(parseRupees("₹1,500")).toBe(1500);
+    expect(parseRupees("")).toBeNull();
+    expect(parseRupees("fifty")).toBeNull();
   });
 });
