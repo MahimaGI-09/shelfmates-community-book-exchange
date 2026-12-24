@@ -72,78 +72,104 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-coral: var(--coral);
+  --color-coral-foreground: var(--coral-foreground);
+  --color-pool: var(--pool);
+  --color-rim: var(--rim);
+  --color-surface: var(--surface);
+  --font-display: "Funnel Display", system-ui, -apple-system, sans-serif;
+  --font-sans: "Zen Maru Gothic", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  /* Poolside deck: warm off-white stone, ink text, pool blue and a coral float */
+  --background: oklch(0.964 0.004 91);
+  --foreground: oklch(0.172 0.004 228);
+  --card: oklch(0.975 0.004 91);
+  --card-foreground: oklch(0.172 0.004 228);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --primary: oklch(0.172 0.004 228);
+  --primary-foreground: oklch(0.985 0.002 91);
+  --secondary: oklch(0.935 0.006 91);
+  --secondary-foreground: oklch(0.172 0.004 228);
+  --muted: oklch(0.935 0.006 91);
+  --muted-foreground: oklch(0.44 0.008 228);
+  --accent: oklch(0.6 0.2 257);
+  --accent-foreground: oklch(0.985 0.002 91);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0.002 91);
+  --border: oklch(0.172 0.004 228 / 12%);
+  --input: oklch(0.172 0.004 228 / 14%);
+  --ring: oklch(0.6 0.2 257);
+  --coral: oklch(0.745 0.155 14);
+  --coral-foreground: oklch(0.172 0.004 228);
+  --pool: oklch(0.62 0.17 245);
+  --rim: oklch(0.985 0.003 91);
+  --surface: oklch(0.964 0.004 91);
+  --neu-dark: oklch(0.64 0.02 85 / 38%);
+  --neu-light: oklch(1 0 0 / 96%);
+  --shadow-raised:
+    -10px 12px 22px var(--neu-dark), 8px -8px 18px var(--neu-light), inset 0 0 0 1px var(--neu-light);
+  --shadow-raised-sm:
+    -5px 6px 12px var(--neu-dark), 4px -4px 10px var(--neu-light), inset 0 0 0 1px var(--neu-light);
+  --shadow-inset: inset -5px 5px 10px var(--neu-dark), inset 3px -3px 7px var(--neu-light);
+  --shadow-float: -18px 26px 26px oklch(0.2 0.03 250 / 28%);
+  --shadow-coral: 0 14px 30px oklch(0.745 0.155 14 / 32%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.975 0.004 91);
+  --sidebar-foreground: oklch(0.172 0.004 228);
+  --sidebar-primary: oklch(0.172 0.004 228);
+  --sidebar-primary-foreground: oklch(0.985 0.002 91);
+  --sidebar-accent: oklch(0.935 0.006 91);
+  --sidebar-accent-foreground: oklch(0.172 0.004 228);
+  --sidebar-border: oklch(0.172 0.004 228 / 12%);
+  --sidebar-ring: oklch(0.6 0.2 257);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  /* Night swim: slate deck, lit water */
+  --background: oklch(0.385 0.008 270);
+  --foreground: oklch(0.985 0.002 91);
+  --card: oklch(0.41 0.008 270);
+  --card-foreground: oklch(0.985 0.002 91);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: oklch(0.985 0.002 91);
+  --primary-foreground: oklch(0.172 0.004 228);
+  --secondary: oklch(0.44 0.008 270);
+  --secondary-foreground: oklch(0.985 0.002 91);
+  --muted: oklch(0.44 0.008 270);
+  --muted-foreground: oklch(0.86 0.006 270);
+  --accent: oklch(0.72 0.15 250);
+  --accent-foreground: oklch(0.172 0.004 228);
+  --destructive: oklch(0.8 0.13 22);
+  --destructive-foreground: oklch(0.172 0.004 228);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.72 0.15 250);
+  --coral: oklch(0.745 0.155 14);
+  --coral-foreground: oklch(0.172 0.004 228);
+  --pool: oklch(0.5 0.16 250);
+  --rim: oklch(0.47 0.008 270);
+  --surface: oklch(0.385 0.008 270);
+  --neu-dark: oklch(0 0 0 / 42%);
+  --neu-light: oklch(1 0 0 / 9%);
+  --shadow-float: -18px 26px 26px oklch(0 0 0 / 45%);
+  --sidebar: oklch(0.41 0.008 270);
+  --sidebar-foreground: oklch(0.985 0.002 91);
+  --sidebar-primary: oklch(0.985 0.002 91);
+  --sidebar-primary-foreground: oklch(0.172 0.004 228);
+  --sidebar-accent: oklch(0.44 0.008 270);
+  --sidebar-accent-foreground: oklch(0.985 0.002 91);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.72 0.15 250);
 }
 
 @layer base {
@@ -151,8 +177,198 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Soft, pressed-into-the-deck surfaces */
+@utility neu-raised {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+
+@utility neu-raised-sm {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-raised-sm);
+}
+
+@utility neu-inset {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-inset);
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 1rem;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-inset);
+  padding: 0.95rem 1.15rem;
+  font-size: 1.0625rem;
+  color: var(--foreground);
+  outline: none;
+  transition: box-shadow 0.25s ease;
+  &::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.75;
+  }
+  &:focus-visible {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px var(--ring);
+  }
+  &[aria-invalid="true"] {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px var(--destructive);
+  }
+}
+
+/* Scroll reveal */
+.rise {
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rise[data-rise="pending"] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+/* Things floating in the pool */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(calc(var(--tilt, 0deg) + 3deg));
+  }
+}
+@keyframes splash-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) scale(0.7) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+@keyframes water-fallback {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      120px 80px,
+      -90px 140px,
+      0 0;
+  }
+}
+
+.floaty {
+  animation: bob var(--bob, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.splash-in {
+  animation: splash-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+.pop-in {
+  animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.nudge {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+.drift {
+  animation: drift 2.4s ease-in-out infinite;
+}
+.pool-fallback {
+  background-color: var(--pool);
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(1 0 0 / 22%) 0 2px, transparent 40px),
+    radial-gradient(circle at 70% 60%, oklch(1 0 0 / 18%) 0 2px, transparent 55px),
+    linear-gradient(160deg, oklch(0.7 0.15 235), oklch(0.5 0.18 255));
+  background-size:
+    180px 160px,
+    230px 210px,
+    100% 100%;
+  animation: water-fallback 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .floaty,
+  .splash-in,
+  .pop-in,
+  .nudge,
+  .drift,
+  .pool-fallback {
+    animation: none;
+  }
+  .rise,
+  .rise[data-rise="pending"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Survey answers are written only from server code (`src/lib/survey.server.ts` via the `submitSurvey` server function); the table has no browser access. Why: visitors must never read or change other people's answers.
+- The survey's validation lives in one shared schema (`src/lib/survey.ts`) used by both the form and the server function. Why: browser and server can't drift apart.
+- Generated images are stored as `.asset.json` pointers in `src/assets` and used through their `url`. Why: keeps media out of the repository.
