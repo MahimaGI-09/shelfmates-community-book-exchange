@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, BookOpen, HandHeart, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { FloatingBooks } from "@/components/shelf/FloatingBooks";
 import { PoolCanvas } from "@/components/shelf/PoolCanvas";
 import { Reveal } from "@/components/shelf/Reveal";
 import { SurveyForm } from "@/components/shelf/SurveyForm";
@@ -123,12 +122,11 @@ function Index() {
               </h1>
               <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_10px_30px_oklch(0_0_0/0.28)]" />
             </div>
-            <FloatingBooks />
           </div>
         </section>
 
         {/* What it is */}
-        <section className="mx-auto max-w-5xl px-6 pt-28 sm:px-10 sm:pt-44">
+        <section className="mx-auto max-w-5xl px-6 pt-20 sm:px-10 sm:pt-28">
           <Reveal>
             <p className="font-display text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               A community for book readers, where you lend your books to others and borrow theirs —

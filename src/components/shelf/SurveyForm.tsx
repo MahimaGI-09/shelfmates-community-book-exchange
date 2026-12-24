@@ -4,7 +4,6 @@ import { Check } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import duckReader from "@/assets/duck-reader.webp.asset.json";
 import {
   BOOK_COUNT_LABELS,
   BOOK_COUNTS,
@@ -337,15 +336,7 @@ export function SurveyForm() {
         tabIndex={-1}
         className="neu-raised pop-in mx-auto max-w-2xl rounded-[2rem] px-6 py-12 text-center outline-hidden sm:px-12 sm:py-16"
       >
-        <img
-          src={duckReader.url}
-          alt=""
-          width={640}
-          height={640}
-          loading="lazy"
-          className="floaty mx-auto w-36 drop-shadow-(--shadow-float) sm:w-44"
-        />
-        <h2 className="mt-6 text-3xl font-semibold text-balance sm:text-5xl">Thank you.</h2>
+        <h2 className="text-3xl font-semibold text-balance sm:text-5xl">Thank you.</h2>
         <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
           Your answers are in. They'll help shape how Shelfmates brings book lenders and borrowers
           together.
