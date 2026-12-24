@@ -15,6 +15,13 @@
       "when": 1798110775906,
       "tag": "0001_survey_six_questions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798113931340,
+      "tag": "0002_survey_summary_function",
+      "breakpoints": true
     }
   ]
 }
