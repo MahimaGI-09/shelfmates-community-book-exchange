@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, BookOpen, HandHeart, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -182,6 +182,7 @@ function Index() {
       <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t px-6 py-8 text-base text-muted-foreground sm:px-10">
         <Logo />
         <p>A survey for a book lending community. Terms and conditions apply.</p>
+        <Link to="/responses" className="underline underline-offset-4">Owner responses</Link>
       </footer>
     </div>
   );

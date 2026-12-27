@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      response_access_attempts: {
+        Row: {
+          attempts: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       survey_responses: {
         Row: {
           agreed_to_terms: boolean
@@ -98,7 +117,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      return_response_access_attempt: {
+        Args: { _key: string }
+        Returns: undefined
+      }
       survey_summary: { Args: Record<PropertyKey, never>; Returns: Json }
+      take_response_access_attempt: {
+        Args: { _key: string; _limit: number; _window: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

@@ -22,6 +22,8 @@ import { submitSurvey } from "@/lib/survey.functions";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./Reveal";
+import { ResponseCharts } from "./ResponseCharts";
+import type { Summary } from "@/lib/responses";
 import { SlideToSend } from "./SlideToSend";
 import { Thread } from "./Thread";
 
@@ -278,6 +280,7 @@ export function SurveyForm() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<SurveyField, string>>>({});
   const [sent, setSent] = useState(false);
+  const [summary, setSummary] = useState<Summary | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
@@ -289,6 +292,7 @@ export function SurveyForm() {
         toast.error("We couldn't save your answers. Please try again in a moment.");
         return;
       }
+      setSummary(result.summary);
       setSent(true);
       requestAnimationFrame(() => {
         doneRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -334,13 +338,14 @@ export function SurveyForm() {
       <div
         ref={doneRef}
         tabIndex={-1}
-        className="neu-raised pop-in mx-auto max-w-2xl rounded-[2rem] px-6 py-12 text-center outline-hidden sm:px-12 sm:py-16"
+        className="pop-in mx-auto max-w-5xl text-center outline-hidden"
       >
         <h2 className="text-3xl font-semibold text-balance sm:text-5xl">Thank you.</h2>
         <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
           Your answers are in. They'll help shape how Shelfmates brings book lenders and borrowers
           together.
         </p>
+        <ResponseCharts summary={summary} />
       </div>
     );
   }
