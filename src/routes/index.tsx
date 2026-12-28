@@ -46,17 +46,17 @@ const IDEAS = [
   },
 ] as const;
 
-/** The night version only lightens the lettering under the mark, so it stays readable on dark. */
+/** The night version only lightens the lettering under the mark, so it stays readable on dark and on the water. */
 function Logo({ night, onWater = false }: { night: boolean; onWater?: boolean }) {
   return (
     <img
-      src={night ? logoNightAsset.url : logoAsset.url}
+      src={night || onWater ? logoNightAsset.url : logoAsset.url}
       alt="Chapster & Co."
       width={960}
       height={382}
       fetchPriority={onWater ? "high" : "auto"}
       loading={onWater ? "eager" : "lazy"}
-      className="h-auto w-40 sm:w-48"
+      className={cn("h-auto", onWater ? "w-36 sm:w-40" : "w-40 sm:w-48")}
     />
   );
 }
@@ -88,7 +88,7 @@ function Index() {
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-3">
         <a href="#top" aria-label="Chapster & Co., back to top" className="rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
           <Logo night={night} onWater />
         </a>

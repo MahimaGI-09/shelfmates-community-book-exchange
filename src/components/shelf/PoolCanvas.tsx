@@ -14,6 +14,7 @@ varying vec2 v_uv;
 uniform vec2 u_res;
 uniform float u_time;
 uniform float u_night;
+uniform float u_top;
 uniform sampler2D u_text;
 uniform vec3 u_rip[8];
 
@@ -67,8 +68,10 @@ void main() {
 
   vec2 q = p + d;
   float m = 0.085;
-  vec2 c = vec2(a * 0.5, 0.5);
-  float edge = sdBox(q - c, vec2(a * 0.5 - m, 0.5 - m), 0.02);
+  // The top wall is deep enough for the logo bar to sit clear of the tiles
+  float mt = max(m, u_top);
+  vec2 c = vec2(a * 0.5, 0.5 + (m - mt) * 0.5);
+  float edge = sdBox(q - c, vec2(a * 0.5 - m, 0.5 - (m + mt) * 0.5), 0.02);
   float floorMask = smoothstep(0.004, -0.004, edge);
 
   // Tiled floor
@@ -89,7 +92,7 @@ void main() {
   vec3 col = mix(wallCol, floorCol, floorMask);
 
   // Mosaic lettering on the floor
-  vec2 tuv = vec2(q.x / a, q.y);
+  vec2 tuv = vec2(q.x / a, q.y + (mt - m) * 0.5);
   vec4 tx = texture2D(u_text, tuv);
   vec3 ink = mix(vec3(0.02, 0.11, 0.50), vec3(0.05, 0.20, 0.66), tx.r);
   col = mix(col, ink, tx.a * floorMask * 0.94);
@@ -114,6 +117,9 @@ void main() {
 
   gl_FragColor = vec4(col, 1.0);
 }`;
+
+/** Height in CSS pixels kept free of tiles at the top, where the logo and switch sit. */
+const TOP_BAR = 92;
 
 type Props = {
   /** Lines of the heading, spelled out in tiles on the pool floor. */
@@ -237,6 +243,7 @@ export function PoolCanvas({ lines, stacked, night, onReady }: Props) {
     const uRes = gl.getUniformLocation(program, "u_res");
     const uTime = gl.getUniformLocation(program, "u_time");
     const uNight = gl.getUniformLocation(program, "u_night");
+    const uTop = gl.getUniformLocation(program, "u_top");
     const uRip = gl.getUniformLocation(program, "u_rip[0]");
     gl.uniform1i(gl.getUniformLocation(program, "u_text"), 0);
 
@@ -272,6 +279,7 @@ export function PoolCanvas({ lines, stacked, night, onReady }: Props) {
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, reduced ? 2.4 : now());
       gl.uniform1f(uNight, nightLevel);
+      gl.uniform1f(uTop, TOP_BAR / Math.max(1, canvas.clientHeight));
       gl.uniform3fv(uRip, ripples);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
