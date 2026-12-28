@@ -40,7 +40,7 @@ export async function saveSurveyResponse(data: SurveyInput): Promise<{ ok: boole
   ].join("\n");
 
   const result = await notifyOwner(
-    { subject: "New Shelfmates survey answer", text },
+    { subject: "New Chapster & Co. survey answer", text },
     { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `survey-${id}` },
   );
   console.log("owner notification", JSON.stringify(result));

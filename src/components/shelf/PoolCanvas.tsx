@@ -157,7 +157,7 @@ function drawMosaic(lines: string[], width: number, height: number): HTMLCanvasE
   let size = rows * (lines.length > 1 ? 0.24 : 0.3);
   sctx.font = `700 ${size}px ${family}`;
   const widest = Math.max(...lines.map((line) => sctx.measureText(line).width));
-  const room = cols * 0.74;
+  const room = cols * (lines.length > 1 ? 0.54 : 0.74);
   if (widest > room) size *= room / widest;
   sctx.font = `700 ${size}px ${family}`;
   sctx.textAlign = "center";

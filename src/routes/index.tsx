@@ -7,8 +7,9 @@ import { Reveal } from "@/components/shelf/Reveal";
 import { SurveyForm } from "@/components/shelf/SurveyForm";
 import { ThemeToggle } from "@/components/shelf/ThemeToggle";
 import { cn } from "@/lib/utils";
+import logoAsset from "@/assets/chapster-co-logo.jpeg.asset.json";
 
-const TITLE = "Shelfmates — lend and borrow books with readers near you";
+const TITLE = "Chapster & Co. — lend and borrow books with readers near you";
 const DESCRIPTION =
   "We're building a community where book readers lend their books and borrow from each other, without buying. Take the two-minute survey and help shape it.";
 
@@ -46,22 +47,15 @@ const IDEAS = [
 
 function Logo({ onWater = false }: { onWater?: boolean }) {
   return (
-    <span className={cn("flex items-center gap-2.5", onWater && "text-on-pool")}>
-      <svg viewBox="0 0 40 32" aria-hidden className="h-7 w-auto">
-        <rect x="1" y="2" width="8" height="28" rx="2.5" className="fill-current" />
-        <rect x="12" y="9" width="8" height="21" rx="2.5" className="fill-coral" />
-        <rect
-          x="24"
-          y="5"
-          width="8"
-          height="25"
-          rx="2.5"
-          className={onWater ? "fill-current opacity-70" : "fill-accent"}
-          transform="rotate(12 28 17.5)"
-        />
-      </svg>
-      <span className="font-display text-xl font-bold tracking-tight">Shelfmates</span>
-    </span>
+    <img
+      src={logoAsset.url}
+      alt="Chapster & Co."
+      width={1600}
+      height={622}
+      fetchPriority={onWater ? "high" : "auto"}
+      loading={onWater ? "eager" : "lazy"}
+      className="h-auto w-40 rounded-lg sm:w-48"
+    />
   );
 }
 
@@ -93,7 +87,7 @@ function Index() {
   return (
     <div className="min-h-screen overflow-x-clip">
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" aria-label="Shelfmates, back to top" className="rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+        <a href="#top" aria-label="Chapster & Co., back to top" className="rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
           <Logo onWater />
         </a>
         <ThemeToggle night={night} onChange={changeTheme} />
@@ -103,8 +97,8 @@ function Index() {
         {/* The pool */}
         <section className="relative h-svh min-h-[420px] overflow-hidden bg-pool">
           <PoolCanvas
-            lines={["Hi, we're Shelfmates."]}
-            stacked={["Hi, we're", "Shelfmates."]}
+            lines={["Hi, we're Chapster & Co."]}
+            stacked={["Hi, we're", "Chapster", "& Co."]}
             night={night}
             onReady={() => setPoolReady(true)}
           />
@@ -114,7 +108,7 @@ function Index() {
               poolReady ? "sr-only" : "absolute inset-0 grid place-items-center",
             )}
           >
-            Hi, we're Shelfmates.
+            Hi, we're Chapster & Co.
           </h1>
           <div aria-hidden className="pool-edge pointer-events-none absolute inset-x-0 bottom-0 h-[14%]" />
         </section>

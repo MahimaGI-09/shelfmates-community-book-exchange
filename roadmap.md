@@ -1,5 +1,3 @@
 # Current tasks
-All requested tasks completed:
-- Visitor summary charts after submission; hidden until 10 readers respond.
-- Owner password page with paginated answers, charts and complete CSV download.
-- Password configured; owner unlock, refresh, lock and actual download checked. Privacy and chart tests passed.
+- Rename the site to Chapster & Co. and place the supplied logo and matching browser-tab icon: complete.
+- Check the updated name, logo, and longer pool heading on desktop and phone: complete.

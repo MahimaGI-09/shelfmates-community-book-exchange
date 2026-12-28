@@ -342,7 +342,7 @@ export function SurveyForm() {
       >
         <h2 className="text-3xl font-semibold text-balance sm:text-5xl">Thank you.</h2>
         <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
-          Your answers are in. They'll help shape how Shelfmates brings book lenders and borrowers
+          Your answers are in. They'll help shape how Chapster & Co. brings book lenders and borrowers
           together.
         </p>
         <ResponseCharts summary={summary} />
@@ -523,7 +523,7 @@ export function SurveyForm() {
                 {values.agreed ? <Check className="pop-in size-5" strokeWidth={3} /> : null}
               </span>
               <span>
-                I'm happy for Shelfmates to use my answers to plan the community. Terms and
+                I'm happy for Chapster & Co. to use my answers to plan the community. Terms and
                 conditions apply.
               </span>
             </label>
