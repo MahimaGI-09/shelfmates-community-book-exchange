@@ -7,8 +7,8 @@ import { Reveal } from "@/components/shelf/Reveal";
 import { SurveyForm } from "@/components/shelf/SurveyForm";
 import { ThemeToggle } from "@/components/shelf/ThemeToggle";
 import { cn } from "@/lib/utils";
-import logoAsset from "@/assets/chapster-logo.webp";
-import logoNightAsset from "@/assets/chapster-logo-light.webp";
+import logoAsset from "@/assets/chapster-co-logo-clear.webp.asset.json";
+import logoNightAsset from "@/assets/chapster-co-logo-clear-night.webp.asset.json";
 
 const TITLE = "Chapster & Co. — lend and borrow books with readers near you";
 const DESCRIPTION =
@@ -50,10 +50,10 @@ const IDEAS = [
 function Logo({ night, onWater = false }: { night: boolean; onWater?: boolean }) {
   return (
     <img
-      src={night || onWater ? logoNightAsset : logoAsset}
+      src={night || onWater ? logoNightAsset.url : logoAsset.url}
       alt="Chapster & Co."
       width={960}
-      height={373}
+      height={382}
       fetchPriority={onWater ? "high" : "auto"}
       loading={onWater ? "eager" : "lazy"}
       className={cn("h-auto", onWater ? "w-36 sm:w-40" : "w-40 sm:w-48")}
