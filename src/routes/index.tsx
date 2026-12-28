@@ -7,7 +7,8 @@ import { Reveal } from "@/components/shelf/Reveal";
 import { SurveyForm } from "@/components/shelf/SurveyForm";
 import { ThemeToggle } from "@/components/shelf/ThemeToggle";
 import { cn } from "@/lib/utils";
-import logoAsset from "@/assets/chapster-co-logo.jpeg.asset.json";
+import logoAsset from "@/assets/chapster-co-logo-clear.webp.asset.json";
+import logoNightAsset from "@/assets/chapster-co-logo-clear-night.webp.asset.json";
 
 const TITLE = "Chapster & Co. — lend and borrow books with readers near you";
 const DESCRIPTION =
@@ -45,16 +46,17 @@ const IDEAS = [
   },
 ] as const;
 
-function Logo({ onWater = false }: { onWater?: boolean }) {
+/** The night version only lightens the lettering under the mark, so it stays readable on dark. */
+function Logo({ night, onWater = false }: { night: boolean; onWater?: boolean }) {
   return (
     <img
-      src={logoAsset.url}
+      src={night ? logoNightAsset.url : logoAsset.url}
       alt="Chapster & Co."
-      width={1600}
-      height={622}
+      width={960}
+      height={382}
       fetchPriority={onWater ? "high" : "auto"}
       loading={onWater ? "eager" : "lazy"}
-      className="h-auto w-40 rounded-lg sm:w-48"
+      className="h-auto w-40 sm:w-48"
     />
   );
 }
@@ -88,7 +90,7 @@ function Index() {
     <div className="min-h-screen overflow-x-clip">
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8">
         <a href="#top" aria-label="Chapster & Co., back to top" className="rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-          <Logo onWater />
+          <Logo night={night} onWater />
         </a>
         <ThemeToggle night={night} onChange={changeTheme} />
       </header>
@@ -174,7 +176,7 @@ function Index() {
       </main>
 
       <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t px-6 py-8 text-base text-muted-foreground sm:px-10">
-        <Logo />
+        <Logo night={night} />
         <p>A survey for a book lending community. Terms and conditions apply.</p>
         <Link to="/responses" className="underline underline-offset-4">Owner responses</Link>
       </footer>
